@@ -48,7 +48,7 @@ textarea {
 .layout-shell {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 28px 20px 80px;
+  padding: 18px 16px 104px;
 }
 
 .topbar {
@@ -63,7 +63,7 @@ textarea {
 .topbar-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 14px 20px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -77,7 +77,7 @@ textarea {
 }
 
 .brand-title {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
@@ -107,11 +107,64 @@ textarea {
   color: var(--text);
 }
 
+.desktop-nav {
+  display: none;
+}
+
+.app-main {
+  min-height: calc(100vh - 70px);
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border-radius: 24px;
+  border: 1px solid rgba(93, 63, 34, 0.1);
+  background: rgba(255, 252, 246, 0.92);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 30px rgba(68, 50, 29, 0.14);
+}
+
+.bottom-nav a {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bottom-nav a.active {
+  background: linear-gradient(135deg, #8d5f2f, #6f4b28);
+  color: #fff7ef;
+}
+
 .hero {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 18px;
   margin-top: 20px;
+}
+
+.app-hero {
+  padding: 22px;
+}
+
+.hero-focus-card {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 249, 236, 0.92), rgba(248, 239, 219, 0.9));
+  border: 1px solid rgba(141, 95, 47, 0.14);
 }
 
 .card {
@@ -169,6 +222,43 @@ textarea {
   gap: 18px;
 }
 
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quick-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 132px;
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid rgba(93, 63, 34, 0.1);
+  background: rgba(255, 252, 245, 0.84);
+  box-shadow: var(--shadow);
+}
+
+.quick-card strong {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+
+.quick-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.quick-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .stack {
   display: flex;
   flex-direction: column;
@@ -223,6 +313,10 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.metric.compact .metric-value {
+  font-size: 24px;
 }
 
 .metric-label {
@@ -333,16 +427,36 @@ textarea {
   margin-top: 8px;
 }
 
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
 @media (max-width: 920px) {
   .hero,
   .grid-3,
   .grid-2,
-  .form-grid {
+  .form-grid,
+  .quick-grid,
+  .stats-strip {
     grid-template-columns: 1fr;
   }
 
   .topbar-inner {
-    align-items: flex-start;
-    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (min-width: 921px) {
+  .desktop-nav {
+    display: flex;
+  }
+
+  .bottom-nav {
+    left: 50%;
+    right: auto;
+    width: 420px;
+    transform: translateX(-50%);
   }
 }
